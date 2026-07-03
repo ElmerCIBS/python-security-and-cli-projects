@@ -1,24 +1,91 @@
-Password Strength Checker
+# 🔐 Password Strength Checker
+
 A Python application that evaluates the strength of a password based on multiple security requirements.
-Features
-* Checks for a minimum length of 8 characters
-* Verifies uppercase letters
-* Verifies lowercase letters
-* Verifies numbers
-* Verifies special characters
-* Detects spaces
-* Detects common passwords
-* Detects repeated characters
-* Generates a password strength score
-* Displays a visual strength bar
-* Classifies passwords as:
-    * Weak
-    * Moderate
-    * Strong
-    * Very Strong
-Technologies Used
-* Python 3
-* * Regular Expressions (re module)
+
+## Features
+
+- Checks for a minimum length of 8 characters
+- Verifies uppercase letters
+- Verifies lowercase letters
+- Verifies numbers
+- Verifies special characters
+- Detects spaces
+- Detects common passwords
+- Detects repeated characters
+- Generates a password strength score
+- Displays a visual strength bar
+
+## Password Classification
+
+- 🔴 Weak Password
+- 🟡 Moderate Password
+- 🟢 Strong Password
+- 🔵 Very Strong Password
+
+## Technologies Used
+
+- Python 3
+- Regular Expressions (`re` module)
+
+## How to Run
+
+1. Download or clone the repository:
+
+```bash
+git clone https://github.com/TU-USUARIO/password-strength-checker.git
+```
+
+2. Open the project folder:
+
+```bash
+cd password-strength-checker
+```
+
+3. Run the program:
+
+```bash
+python "PASSWORD CHECKER.py"
+```
+
+## Example Output
+
+```text
+================================
+      PASSWORD CHECKER
+================================
+
+Password Requirements:
+- At least 8 characters
+- One uppercase letter
+- One lowercase letter
+- One number
+- One special character
+- No spaces
+
+--- PASSWORD STRENGTH RESULT ---
+Strength: [████████]
+Password Strength Score: 8/8
+Requirements Met: 8/8
+
+🔵 Very Strong Password
+
+Excellent! Your password meets all security requirements.
+```
+
+## Skills Demonstrated
+
+- Input validation
+- Regular expressions
+- Conditional statements
+- String manipulation
+- Cybersecurity fundamentals
+- Python programming
+
+## Author
+
+**Elmer Chavarría**
+
+This project was created as part of my Python programming portfolio.
 
 import re
 
