@@ -2,6 +2,10 @@
 
 A Python application that evaluates the strength of a password based on multiple security requirements.
 
+## Project Preview
+
+![Password Strength Checker Preview](./Password_Checker.jpg)
+
 ## Features
 
 - Checks for a minimum length of 8 characters
@@ -29,22 +33,22 @@ A Python application that evaluates the strength of a password based on multiple
 
 ## How to Run
 
-1. Download or clone the repository:
+1. Clone the repository:
 
 ```bash
-git clone https://github.com/TU-USUARIO/password-strength-checker.git
+git clone [https://github.com/ElmerCIBS/python-security-and-cli-projects.git](https://github.com/ElmerCIBS/python-security-and-cli-projects.git)
 ```
 
-2. Open the project folder:
+2. Navigate to the project folder:
 
 ```bash
-cd password-strength-checker
+cd "python-security-and-cli-projects/Password Strength Checker"
 ```
 
 3. Run the program:
 
 ```bash
-python "PASSWORD CHECKER.py"
+python3 Password_checker.py
 ```
 
 ## Example Output
@@ -72,10 +76,20 @@ Requirements Met: 8/8
 Excellent! Your password meets all security requirements.
 ```
 
+## Project Structure
+
+```text
+Password Strength Checker/
+│
+├── Password_checker.py
+├── Password_Checker.jpg
+└── README.md
+```
+
 ## Skills Demonstrated
 
 - Input validation
-- Regular expressions
+- Regular expressions (`re`)
 - Conditional statements
 - String manipulation
 - Cybersecurity fundamentals
@@ -85,99 +99,11 @@ Excellent! Your password meets all security requirements.
 
 **Elmer Chavarría**
 
-This project was created as part of my Python programming portfolio.
+IT Support | Junior Cybersecurity Analyst | SOC / NOC
 
-import re
+- GitHub: [@ElmerCIBS](https://github.com/ElmerCIBS)
+- LinkedIn: [Elmer Chavarría](https://www.linkedin.com/in/elmerchavarria/)
 
-print("================================")
-print("      PASSWORD CHECKER")
-print("================================")
+---
 
-print("\nPassword Requirements:")
-print("- At least 8 characters")
-print("- One uppercase letter")
-print("- One lowercase letter")
-print("- One number")
-print("- One special character")
-print("- No spaces")
-
-password = input("\nEnter a password: ")
-
-puntos = 0
-errores = []
-
-# Minimum length
-if len(password) >= 8:
-    puntos += 1
-else:
-    errores.append("Password must contain at least 8 characters")
-
-# Uppercase letter
-if re.search(r"[A-Z]", password):
-    puntos += 1
-else:
-    errores.append("Password must contain at least one uppercase letter")
-
-# Lowercase letter
-if re.search(r"[a-z]", password):
-    puntos += 1
-else:
-    errores.append("Password must contain at least one lowercase letter")
-
-# Number
-if re.search(r"\d", password):
-    puntos += 1
-else:
-    errores.append("Password must contain at least one number")
-
-# Special character
-if re.search(r"[^A-Za-z0-9]", password):
-    puntos += 1
-else:
-    errores.append("Password must contain at least one special character")
-
-# No spaces
-if " " not in password:
-    puntos += 1
-else:
-    errores.append("Password must not contain spaces")
-
-# Common passwords
-common_passwords = ["123456", "password", "qwerty", "admin", "12345678"]
-
-if password.lower() not in common_passwords:
-    puntos += 1
-else:
-    errores.append("Password is too common and easy to guess")
-
-# Repeated characters
-if not re.search(r"(.)\1{3,}", password):
-    puntos += 1
-else:
-    errores.append("Password must not contain the same character 4 times in a row")
-
-# Strength bar
-bar = "█" * puntos + "░" * (8 - puntos)
-
-print("\n--- PASSWORD STRENGTH RESULT ---")
-print(f"Strength: [{bar}]")
-print(f"Password Strength Score: {puntos}/8")
-print(f"Requirements Met: {puntos}/8")
-
-# Classification
-if puntos <= 3:
-    print("🔴 Weak Password")
-elif puntos <= 5:
-    print("🟡 Moderate Password")
-elif puntos <= 7:
-    print("🟢 Strong Password")
-else:
-    print("🔵 Very Strong Password")
-    print("Excellent! Your password meets all security requirements.")
-
-# Recommendations
-if errores:
-    print("\nRecommendations:")
-    for error in errores:
-        print(f"- {error}")
-
+*This project was created as part of my Python programming and cybersecurity portfolio.*
