@@ -12,7 +12,7 @@ The application runs directly in the Python console and features ASCII art, inpu
 
 ### 2. Normal Roulette
 
-![Python Roulette - Normal Mode](images/02-normal-roulette.png)
+![Python Roulette - Normal Mode](images/exit.png)
 
 ### 3. Multiples Roulette – Example: Multiples of 5
 
