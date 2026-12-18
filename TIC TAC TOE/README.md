@@ -1,101 +1,68 @@
-# Para el juego, usamos " " para espacio vacío
-tablero = [[" " for i in range(3)] for j in range(3)]
+# Tic Tac Toe – Python CLI Game
 
-def mostrar_bienvenida():
-    print("***************************")
-    print("* VAMOS A JUGAR GATOOOO :)*")
-    print("* Proyecto Final Python  1*")
-    print("***************************")
+A classic interactive **Tic Tac Toe** game built in Python for the command line. This project demonstrates core programming logic, 2D board representation, win/draw condition algorithms, turn-based loops, and user input validation.
 
-def mostrar_tablero_referencia():
-    print("\nEste es el tablero de referencia (1-9):")
-    print(" 1 | 2 | 3 ")
-    print("---+---+---")
-    print(" 4 | 5 | 6 ")
-    print("---+---+---")
-    print(" 7 | 8 | 9 \n")
+[![View Project PDF](https://img.shields.io/badge/📄_View_Documentation-PDF-red?style=for-the-badge)](./TIC%20TAC%20TOE%20ELMER%20C.pdf)
 
-def imprimir_tablero():
-    # Tablero con las jugadas actuales
-    print(f"\n {tablero[0][0]} | {tablero[0][1]} | {tablero[0][2]} ")
-    print("---+---+---")
-    print(f" {tablero[1][0]} | {tablero[1][1]} | {tablero[1][2]} ")
-    print("---+---+---")
-    print(f" {tablero[2][0]} | {tablero[2][1]} | {tablero[2][2]} \n")
+---
 
-def verificar_ganador():
-    for i in range(3):
-        if tablero[i][0] == tablero[i][1] == tablero[i][2] and tablero[i][0] != " ":
-            return tablero[i][0]
-        if tablero[0][i] == tablero[1][i] == tablero[2][i] and tablero[0][i] != " ":
-            return tablero[0][i]
-    
-    if tablero[0][0] == tablero[1][1] == tablero[2][2] and tablero[0][0] != " ":
-        return tablero[0][0]
-    if tablero[0][2] == tablero[1][1] == tablero[2][0] and tablero[0][2] != " ":
-        return tablero[0][2]
-    
-    if not any(" " in fila for fila in tablero):
-        return "EMPATE"
-    return "SIGUE JUGANDO VAMOS!!"
+## 📄 Project Documentation
 
-def validar_jugada(posicion, jugador):
-    mapeo = {
-        "1": (0, 0), "2": (0, 1), "3": (0, 2),
-        "4": (1, 0), "5": (1, 1), "6": (1, 2),
-        "7": (2, 0), "8": (2, 1), "9": (2, 2)
-    }
-    
-    if posicion in mapeo:
-        f, c = mapeo[posicion]
-        if tablero[f][c] == " ":
-            tablero[f][c] = jugador
-            return True
-        else:
-            print("ESA POSICION ESTA OCUPADA ELIJE OTRA VAMOS!!.")
-    else:
-        print("ESA POSICION NO ES LOGICA, ELIJE OTRA VAMOS !!, ELIJE UNA DEL 1 AL 9.")
-    return False
+- **Documentation (PDF):** [TIC TAC TOE ELMER C.pdf](./TIC%20TAC%20TOE%20ELMER%20C.pdf)
+- **Source Code:** [TIC TAC TOE ELMER C.py](./TIC%20TAC%20TOE%20ELMER%20C.py)
 
-def juego():
-    mostrar_bienvenida()
-    
-    while True: # Bucle para reiniciar todo el juego
-        # Limpiar tablero al iniciar una nueva partida
-        for f in range(3):
-            for c in range(3):
-                tablero[f][c] = " "
-        
-        mostrar_tablero_referencia()
-        jugador = "X"
-        primera_jugada = True 
-        
-        while True:
-            if not primera_jugada:
-                imprimir_tablero()
-            
-            pos = input(f"Jugador {jugador}, elige una posición (1-9): ")
-            
-            if validar_jugada(pos, jugador):
-                primera_jugada = False 
-                
-                estado = verificar_ganador()
-                if estado == "X" or estado == "O":
-                    imprimir_tablero()
-                    print(f"¡EL GANADOR ES: {estado}!")
-                    break
-                elif estado == "EMPATE":
-                    imprimir_tablero()
-                    print("¡ES UN EMPATE!")
-                    break
-                
-                jugador = "O" if jugador == "X" else "X"
-        
-        # Preguntar si desea jugar de nuevo
-        otra = input("\n¿Quieres jugar otra vez? (s/n): ").lower()
-        if otra != 's':
-            print("¡Gracias por jugar! Adiós.")
-            break
+---
 
-if __name__ == "__main__":
-    juego()
+## Features
+
+- **Interactive CLI Gameplay:** Turn-based gameplay directly in the terminal.
+- **Board State Management:** Tracks player moves and displays the updated grid after each turn.
+- **Win & Draw Detection:** Automatically checks rows, columns, and diagonals for a winner or a tie.
+- **Input Validation:** Prevents overwriting occupied spaces or entering invalid positions.
+
+---
+
+## How to Run
+
+### Requirements
+- Python 3.x installed on your computer.
+
+### Steps
+
+1. Clone the repository:
+   ```bash
+   git clone [https://github.com/ElmerCIBS/python-security-and-cli-projects.git](https://github.com/ElmerCIBS/python-security-and-cli-projects.git)
+   ```
+
+2. Navigate to the project folder:
+   ```bash
+   cd "python-security-and-cli-projects/TIC TAC TOE"
+   ```
+
+3. Run the Python script:
+   ```bash
+   python3 "TIC TAC TOE ELMER C.py"
+   ```
+
+---
+
+## Project Structure
+
+```text
+TIC TAC TOE/
+│
+├── README.md
+├── TIC TAC TOE ELMER C.pdf
+└── TIC TAC TOE ELMER C.py
+```
+
+---
+
+## Author
+
+**Elmer Chavarría**
+
+IT Support | Junior Cybersecurity Analyst | SOC / NOC
+
+- GitHub: [@ElmerCIBS](https://github.com/ElmerCIBS)
+- LinkedIn: [Elmer Chavarría](https://www.linkedin.com/in/elmerchavarria/)
